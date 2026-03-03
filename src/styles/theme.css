@@ -1,0 +1,159 @@
+@import 'tailwindcss';
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  /* Warm blush cream background */
+  --background: #FAF6F2;
+  --foreground: #2C2420;
+  /* Soft cream card */
+  --card: #FFFBF7;
+  --card-foreground: #2C2420;
+  --popover: #FFFBF7;
+  --popover-foreground: #2C2420;
+  /* Deep warm charcoal primary */
+  --primary: #2C2420;
+  --primary-foreground: #FAF6F2;
+  /* Soft blush secondary */
+  --secondary: #F3EAE3;
+  --secondary-foreground: #2C2420;
+  --muted: #F3EAE3;
+  --muted-foreground: #8C7B6E;
+  /* Gold accent */
+  --accent: #C9A96E;
+  --accent-foreground: #2C2420;
+  --destructive: #C45B5B;
+  --destructive-foreground: #FAF6F2;
+  --border: #E8DDD4;
+  --input: #E8DDD4;
+  --ring: #C9A96E;
+  --radius: 9999px;
+  /* Custom gold token */
+  --gold: #C9A96E;
+  --gold-light: #D4B87D;
+  --blush: #F0DDD0;
+  --warm-white: #FFFBF7;
+}
+
+@theme inline {
+  --font-sans: 'Inter', sans-serif;
+  --font-serif: 'Cormorant Garamond', serif;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-gold: var(--gold);
+  --color-gold-light: var(--gold-light);
+  --color-blush: var(--blush);
+  --color-warm-white: var(--warm-white);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    -webkit-tap-highlight-color: transparent;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-background text-foreground;
+    padding-left: env(safe-area-inset-left);
+    padding-right: env(safe-area-inset-right);
+  }
+}
+
+/* Gold stardust particle animation */
+@keyframes float-dust {
+  0%, 100% { transform: translateY(0) translateX(0); opacity: 0; }
+  10% { opacity: 0.6; }
+  50% { transform: translateY(-120px) translateX(30px); opacity: 0.3; }
+  90% { opacity: 0; }
+  100% { transform: translateY(-200px) translateX(-20px); opacity: 0; }
+}
+
+@keyframes sway-lamp {
+  0%, 100% { transform: rotate(-2deg); }
+  50% { transform: rotate(2deg); }
+}
+
+@keyframes breathe-glow {
+  0%, 100% { opacity: 0.3; }
+  50% { opacity: 0.6; }
+}
+
+@keyframes slide-carousel {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+@keyframes fade-in-up {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes border-glow {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes pulse-subtle {
+  0%, 100% { opacity: 0.2; }
+  50% { opacity: 0.4; }
+}
+
+@keyframes shimmer {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+.animate-fade-in-up {
+  animation: fade-in-up 0.6s ease-out forwards;
+}
+
+.animate-fade-in-up-delay-1 {
+  animation: fade-in-up 0.6s ease-out 0.15s forwards;
+  opacity: 0;
+}
+
+.animate-fade-in-up-delay-2 {
+  animation: fade-in-up 0.6s ease-out 0.3s forwards;
+  opacity: 0;
+}
+
+.animate-carousel {
+  animation: slide-carousel 40s linear infinite;
+}
+
+.animate-carousel:hover {
+  animation-play-state: paused;
+}
+
+.animate-sway {
+  animation: sway-lamp 6s ease-in-out infinite;
+  transform-origin: top center;
+}
+
+.animate-breathe {
+  animation: breathe-glow 4s ease-in-out infinite;
+}
